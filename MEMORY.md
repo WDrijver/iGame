@@ -21,3 +21,21 @@ AGENTS.md or old local Claude memory for this repository.
 - R10 facts: Zune (muimaster 21.83) instead of MUI; guigfx.library and
   render.library are not on R10; `C:WHDLoad` on the R10 card is
   WHDLoadWrapper, so games start through it.
+
+## Build and DEV facts (2026-12-13)
+
+- Build: ApolloCrossDev GCC-6.50-Dev on the PATH, `make` (apollo.mk:
+  CPU=080, MUI_INC=apollo/include, FlexCat 2.19 from ApolloCrossDev).
+- NDK 3.2 with GCC 6.5: `HOOKFUNC` is `unsigned long (*)()` but
+  `h_Entry` is `ULONG (*)()` with `ULONG` = `unsigned int`: every SDI
+  `MakeHook` warned; `__saveds` warns without `-fbaserel`. Both fixed in
+  the apollo/include SDI copies only.
+- Pointer tag values in `set()`/`nnset()` need a `(ULONG)` cast with the
+  NDK inline varargs (they fill a ULONG array).
+- iGame launches a slave through the game drawer's icon (SLAVE tooltype)
+  and Execute()s its default tool; with no WHDLoad.ori the wrapper fails
+  silently (times_played still counts).
+- On DEV, rxnet input menus: an absolute `move` does not highlight a menu
+  item; use small `rel` moves after `down right`.
+- Test games on DEV (2026-12-13): SYS:Personal/Games/{Dune2,PacMania,Speedball2},
+  from the NAS (SD-Card/Games, SD-Card/Personal/Games).
