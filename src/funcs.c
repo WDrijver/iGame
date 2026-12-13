@@ -745,7 +745,7 @@ static void showSlavesList(void)
 				MUIV_NList_Insert_Bottom);
 
 			cnt++;
-nextItem:
+nextItem:;
 		}
 
 		currPtr = currPtr->next;

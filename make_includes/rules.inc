@@ -14,6 +14,9 @@ iGame.040: $(OBJS_040)
 iGame.060: $(OBJS_060)
 	$(LINK) $(OBJS_060) $(LIBFLAGS) $@
 
+iGame.080: $(OBJS_080)
+	$(LINK) $(OBJS_080) $(LIBFLAGS) $@
+
 iGame.MOS: $(OBJS_MOS)
 	$(LINK_PPC) $(OBJS_MOS) $(LIBFLAGS_MOS) $@
 

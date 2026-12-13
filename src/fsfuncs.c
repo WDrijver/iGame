@@ -508,7 +508,7 @@ void open_current_dir(void)
 	Execute(exec, 0, 0);
 	FreeVec(exec);
 #else
-	OpenWorkbenchObject(buf);
+	OpenWorkbenchObject(buf, TAG_DONE);
 #endif
 	FreeVec(buf);
 }

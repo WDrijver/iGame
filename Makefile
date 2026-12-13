@@ -15,7 +15,7 @@ all: iGame
 # Set up version and date properties
 ##########################################################################
 
-DATE = $(shell date --iso=date)
+DATE = $(shell date +%Y-%m-%d)
 
 ##########################################################################
 # Compiler settings
@@ -33,6 +33,7 @@ CFLAGS		= -c -Os -fomit-frame-pointer -std=c99 -DCPU_VERS=68000 -DRELEASE_DATE=$
 CFLAGS_030	= -c -mcpu=68030 -Os -fomit-frame-pointer -std=c99 -DCPU_VERS=68030 -DRELEASE_DATE=$(DATE)
 CFLAGS_040	= -c -mcpu=68040 -Os -fomit-frame-pointer -std=c99 -DCPU_VERS=68040 -DRELEASE_DATE=$(DATE)
 CFLAGS_060	= -c -mcpu=68060 -Os -fomit-frame-pointer -std=c99 -DCPU_VERS=68060 -DRELEASE_DATE=$(DATE)
+CFLAGS_080	= -c -m68080 -m68881 -O2 -ffast-math -fomit-frame-pointer -std=c99 -DCPU_VERS=68080 -DRELEASE_DATE=$(DATE)
 CFLAGS_MOS	= -c -Os -fomit-frame-pointer -std=c99 -DCPU_VERS=MorphOS -DRELEASE_DATE=$(DATE)
 CFLAGS_OS4	= -c -Os -fomit-frame-pointer -std=c99 -D__USE_INLINE__ -DCPU_VERS=AmigaOS4 -DRELEASE_DATE=$(DATE)
 
@@ -94,6 +95,12 @@ include make_includes/obj_040.inc
 include make_includes/obj_060.inc
 
 ##########################################################################
+# object files (080, Apollo 68080)
+##########################################################################
+
+include make_includes/obj_080.inc
+
+##########################################################################
 # object files (MOS)
 ##########################################################################
 
@@ -123,6 +130,7 @@ release: $(catalog_files)
 	if [ -f "iGame.030" ]; then cp iGame.030 iGame_rel/iGame-$(DATE)/; fi
 	if [ -f "iGame.040" ]; then cp iGame.040 iGame_rel/iGame-$(DATE)/; fi
 	if [ -f "iGame.060" ]; then cp iGame.060 iGame_rel/iGame-$(DATE)/; fi
+	if [ -f "iGame.080" ]; then cp iGame.080 iGame_rel/iGame-$(DATE)/; fi
 	if [ -f "iGame.MOS" ]; then cp iGame.MOS iGame_rel/iGame-$(DATE)/; fi
 	if [ -f "iGame.OS4" ]; then cp iGame.OS4 iGame_rel/iGame-$(DATE)/; fi
 	mkdir iGame_rel/iGame-$(DATE)/catalogs
