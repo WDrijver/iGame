@@ -4,6 +4,11 @@ The progress tracker for the Apollo work on iGame. Keep it current.
 
 ## Status
 
+- 2026-12-14: "Total 0 games" fixed (iGame, not Zune): the GCC build
+  links amiga.lib's `sprintf` (RawDoFmt: `%d` is 16 bits), so the count's
+  high word was printed. Status line now via libnix `snprintf`; the
+  WHDLoad tool type `$hex` value is printed with `%ld`. DEV: "Total 3
+  games." Game start works since ApolloOS R10 v0.9.34.
 - 2026-12-13 (later): iGame.080 runs on DEV with Zune; scan works.
   Open: game start (WHDLoad blocker), status line says "Total 0 games"
   after a scan (Zune or iGame, to check), capture-card still.
