@@ -3,6 +3,7 @@
 - Fixed the screenshots being visible for the selected entry on MorphOS (#255)
 - Fixed duplicate records in list when the repository was scanned repeatedly, and the igame.data files were used. This was surfaced only on MorphOS, but could be a potential problem on other systems as well (#265)
 - Fixed a few memory leaks
+- Fixed a write past the end of a memory block when a game is started from an icon with a text tooltype. It could give the "Memory header not located" error at a later start
 - Code optimisations to speed up the gamelist load and save, as well as the folder scanning
 
 ## iGame 2.6.0 - [2025-06-14]

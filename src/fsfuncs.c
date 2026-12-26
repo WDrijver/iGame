@@ -667,25 +667,34 @@ void prepareWHDExecution(char *infoFile, char *result)
 		if (buf[0] == '#') continue;
 		if (buf[0] == '!') continue;
 
+		strlcat(result, " ", MAX_EXEC_SIZE);
+
 		char** tmpTbl = my_split(buf, "=");
 		if (tmpTbl[1] != NULL)
 		{
+			// buf is a block of its exact size: the quotes and a decimal number need a block of their own
+			char *arg = AllocVec(strlen(tmpTbl[0]) + strlen(tmpTbl[1]) + 16, MEMF_CLEAR);
+			if (arg == NULL) continue;
+
 			if (tmpTbl[1][0] == '$')
 			{
-				sprintf(buf, "%s=%ld", tmpTbl[0], (long)hex2dec((char *)tmpTbl[1]));
+				sprintf(arg, "%s=%ld", tmpTbl[0], (long)hex2dec((char *)tmpTbl[1]));
 			}
 			else if (isNumeric(tmpTbl[1]))
 			{
-				sprintf(buf, "%s=%s", tmpTbl[0], tmpTbl[1]);
+				sprintf(arg, "%s=%s", tmpTbl[0], tmpTbl[1]);
 			}
 			else
 			{
-				sprintf(buf, "%s=\"%s\"", tmpTbl[0], tmpTbl[1]);
+				sprintf(arg, "%s=\"%s\"", tmpTbl[0], tmpTbl[1]);
 			}
+			strlcat(result, arg, MAX_EXEC_SIZE);
+			FreeVec(arg);
 		}
-
-		strcat(result, " ");
-		strcat(result, buf);
+		else
+		{
+			strlcat(result, buf, MAX_EXEC_SIZE);
+		}
 	}
 
 	FreeVec(buf);
